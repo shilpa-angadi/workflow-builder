@@ -1,8 +1,24 @@
 # workflow-builder
 
+[![CI](https://github.com/shilpa-angadi/workflow-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/workflow-builder/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A **keyless** parser that turns a natural-language automation rule — *"when X, then Y and Z"* — into a
 structured **workflow graph**: a trigger plus an ordered list of actions. No model, no API —
 deterministic — measured by **exact-match accuracy** on labelled rules.
+
+## Demo
+
+<img src="assets/demo.svg" alt="workflow-builder demo" width="720">
+
+```console
+$ uv run wfb build "when a new email arrives, send a Slack message to #support and create a task"
+trigger: email_received
+  action 1: slack_message {'channel': 'support'}
+  action 2: create_task
+```
+
+A natural-language rule turned into a trigger plus ordered actions.
+
 
 ## What it understands
 
